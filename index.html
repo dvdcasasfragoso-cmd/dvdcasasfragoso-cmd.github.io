@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>VIH Diagnóstico: Algoritmos, Evidencia y Cuestionarios Interactivos</title>
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Inter', system-ui, -apple-system, 'Roboto', sans-serif;
+            background: linear-gradient(145deg, #eef2f9 0%, #d9e2ef 100%);
+            color: #1a2c3e;
+            padding: 2rem 1rem;
+            line-height: 1.5;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background: rgba(255,255,255,0.96);
+            border-radius: 2rem;
+            box-shadow: 0 25px 45px -12px rgba(0,0,0,0.25), 0 4px 12px rgba(0,0,0,0.05);
+            overflow: hidden;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #0b2b3b 0%, #1a4a6f 100%);
+            padding: 2rem 2rem 1.5rem;
+            color: white;
+            border-bottom: 4px solid #ffb347;
+        }
+
+        .hero h1 {
+            font-size: 1.9rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .hero h1 i {
+            background: #ffb347;
+            padding: 10px;
+            border-radius: 60px;
+            color: #1a2c3e;
+        }
+
+        .badge-mex {
+            background: #ffb34720;
+            backdrop-filter: blur(4px);
+            display: inline-block;
+            padding: 0.3rem 1rem;
+            border-radius: 60px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            margin-top: 0.5rem;
+            border: 1px solid #ffb34780;
+        }
+
+        .content {
+            padding: 2rem;
+        }
+
+        .grid-2col {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+            gap: 1.8rem;
+            margin-bottom: 2rem;
+        }
+
+        .info-panel {
+            background: #f8fafd;
+            border-radius: 1.5rem;
+            padding: 1.4rem 1.8rem;
+            border-left: 6px solid;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.03);
+            transition: transform 0.2s;
+        }
+
+        .info-panel:hover { transform: translateY(-3px); }
+        .panel-gen4 { border-left-color: #2b7a4b; }
+        .panel-viral { border-left-color: #c44536; }
+        .panel-wb { border-left-color: #b33b2c80; background: #fff5f0; }
+        .panel-rapid { border-left-color: #e68a2e; }
+
+        .panel-title {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .tag {
+            background: #eef2fa;
+            padding: 0.2rem 0.8rem;
+            border-radius: 40px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            display: inline-block;
+            margin-right: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            background: white;
+            border-radius: 80px;
+            padding: 0.3rem 1.2rem;
+            margin: 0.4rem 0.6rem 0.4rem 0;
+            font-weight: 600;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        .algoritmo-card {
+            background: white;
+            border-radius: 1.5rem;
+            padding: 1.5rem;
+            margin: 1.8rem 0;
+            border: 1px solid #cbdde9;
+            box-shadow: 0 8px 18px rgba(0,0,0,0.05);
+        }
+
+        .step-flow {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.8rem;
+            margin: 1rem 0;
+        }
+
+        .step {
+            background: #ecf3f9;
+            border-radius: 60px;
+            padding: 0.6rem 1.2rem;
+            font-weight: 600;
+            flex: 1;
+            text-align: center;
+            min-width: 140px;
+        }
+
+        .quiz-container {
+            background: #f0f4fa;
+            border-radius: 1.5rem;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .quiz-question {
+            background: white;
+            border-radius: 1.2rem;
+            padding: 1.2rem;
+            margin-bottom: 1.2rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .quiz-question p {
+            font-weight: 700;
+            margin-bottom: 0.6rem;
+        }
+
+        .quiz-option {
+            display: block;
+            margin: 0.5rem 0;
+            padding: 0.4rem 0.8rem;
+            background: #f9fbfe;
+            border-radius: 40px;
+            cursor: pointer;
+            transition: 0.1s;
+            border: 1px solid #dee4ec;
+        }
+
+        .quiz-option.selected {
+            background: #ffb34740;
+            border-color: #ffb347;
+            font-weight: 500;
+        }
+
+        button {
+            background: #ffb347;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+            margin-top: 0.5rem;
+        }
+
+        button:hover { background: #ff9f1c; transform: scale(1.02); }
+
+        .result-feedback {
+            margin-top: 8px;
+            font-size: 0.85rem;
+            padding: 6px 10px;
+            border-radius: 24px;
+        }
+
+        .correct-feedback { background: #d4edda; color: #155724; }
+        .wrong-feedback { background: #f8d7da; color: #721c24; }
+
+        .credits {
+            background: #0b2b3b;
+            border-radius: 1.2rem;
+            padding: 1.3rem 1.8rem;
+            color: #d4e6f1;
+            margin-top: 2rem;
+            text-align: center;
+        }
+
+        .credits h4 i { margin-right: 8px; }
+        .credits p { margin: 0.3rem 0; font-size: 0.9rem; }
+
+        @media (max-width: 700px) {
+            .hero h1 { font-size: 1.4rem; }
+            .content { padding: 1.2rem; }
+            .step-flow { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="card">
+        <div class="hero">
+            <h1><i class="fas fa-virus"></i> Diagnóstico de VIH: evidencia actualizada</h1>
+            <div class="badge-mex"><i class="fas fa-map-marker-alt"></i> Contexto México · Algoritmos OMS/CDC vs NOM-010</div>
+            <p>Análisis basado en "Near misdiagnosis of acute HIV-infection" e Inmunología clínica. Mejores pruebas: ELISA 4ª Gen, Carga Viral (NAT). El Western Blot es obsoleto para fase aguda.</p>
+        </div>
+
+        <div class="content">
+            <!-- Panel resumen cambio -->
+            <div style="background:#eef2fa; border-radius: 1rem; padding: 0.8rem 1.5rem; margin-bottom: 2rem; border-left: 6px solid #ffb347;">
+                <i class="fas fa-sync-alt"></i> <strong>Paradigma actual:</strong> Aunque NOM-010 aún exige Western Blot, estándares internacionales y el caso clínico demuestran que se debe <strong>abandonar</strong> su uso como confirmatorio; priorizar ELISA 4ª Gen + Carga Viral en infección aguda.
+            </div>
+
+            <!-- Métodos diagnósticos -->
+            <div class="grid-2col">
+                <div class="info-panel panel-gen4"><div class="panel-title"><i class="fas fa-flask"></i> ELISA 4ª Generación</div><span class="tag"><i class="fas fa-star-of-life"></i> MEJOR TAMIZAJE</span><span class="tag">Ventana ~14-21 días</span><p>Detecta antígeno p24 + anticuerpos. Reduce período ventana. Recomendada por CDC/OMS.</p><div class="brand"><i class="fas fa-dna"></i> Genscreen Ultra HIV (Biorad)</div><div class="brand"><i class="fas fa-vial"></i> Abbott CMIA</div></div>
+                <div class="info-panel panel-viral"><div class="panel-title"><i class="fas fa-dna"></i> Carga Viral (NAT)</div><span class="tag"><i class="fas fa-trophy"></i> Gold estándar fase aguda</span><span class="tag">Detecta RNA</span><p>Confirmatoria de oro ante sospecha de infección reciente y Western Blot negativo/indeterminado.</p><button id="cargaInfoBtn" style="margin-top: 0.2rem;"><i class="fas fa-info-circle"></i> Ver caso clínico</button><div id="cargaExtra" style="display:none; margin-top:12px; background:#fff0e6; border-radius:12px; padding:0.6rem;"><i class="fas fa-file-alt"></i> En el artículo, paciente con síntomas, Western Blot negativo, ELISA reactivo; la carga viral confirmó VIH-1 y evitó el "casi mal diagnóstico".</div></div>
+                <div class="info-panel panel-wb"><div class="panel-title"><i class="fas fa-times-circle"></i> Western Blot (Obsoleto)</div><span class="tag"><i class="fas fa-skull-crosswalk"></i> En desuso OMS/CDC</span><span class="tag">Exigido por NOM-010</span><p>Falsos negativos/indeterminados en seroconversión temprana. Retrasa diagnóstico.</p></div>
+                <div class="info-panel panel-rapid"><div class="panel-title"><i class="fas fa-stopwatch"></i> Pruebas Rápidas</div><span class="tag"><i class="fas fa-store"></i> Tamizaje en sitio</span><span class="tag"><i class="fas fa-exclamation-triangle"></i> Falsos negativos agudos</span><p>Múltiples pruebas rápidas negativas en el caso mientras ELISA 4ª Gen positivo. No descartan infección reciente.</p><div class="brand"><i class="fas fa-bolt"></i> ALERE HIV-Combo</div></div>
+            </div>
+
+            <!-- Algoritmo recomendado -->
+            <div class="algoritmo-card">
+                <h3><i class="fas fa-project-diagram"></i> Algoritmo diagnóstico óptimo (OMS/CDC)</h3>
+                <div class="step-flow"><div class="step">1. ELISA 4ª Gen</div><div class="step-arrow">→</div><div class="step">2. Reactivo → Prueba diferencial</div><div class="step-arrow">→</div><div class="step">3. Carga Viral (NAT) si aguda o WB negativo</div></div>
+                <p><i class="fas fa-check-circle" style="color:#2b7a4b;"></i> <strong>No esperar Western Blot:</strong> si hay sospecha clínica de infección aguda, solicitar directamente carga viral.</p>
+                <button id="normaBtn" style="background:#2b7a4b; color:white;"><i class="fas fa-balance-scale"></i> NOM-010 vs Evidencia internacional</button>
+                <div id="normaText" style="display:none; margin-top:1rem; background:#e9f0f5; border-radius:1rem; padding:0.8rem;">📜 <strong>NOM-010-SSA2-2010:</strong> Exige Western Blot como confirmatoria. <br>🌍 <strong>CDC/OMS:</strong> Recomiendan algoritmos con 4ª Generación + prueba confirmatoria diferencial o NAT, abandonando Western Blot. El artículo señala urgencia de actualizar la norma en México.</div>
+            </div>
+
+            <!-- CUESTIONARIOS INTERACTIVOS (3 preguntas) -->
+            <div class="quiz-container">
+                <h3><i class="fas fa-pen-alt"></i> Autoevaluación: Diagnóstico de VIH</h3>
+                <p>Selecciona la respuesta correcta para cada pregunta. Recibirás retroalimentación inmediata.</p>
+                <div id="quiz-area">
+                    <!-- Pregunta 1 -->
+                    <div class="quiz-question" data-correct="2">
+                        <p>1️⃣ ¿Cuál es la prueba de tamizaje de elección según la evidencia actual para reducir el período ventana?</p>
+                        <div class="quiz-option" data-value="0">a) Western Blot</div>
+                        <div class="quiz-option" data-value="1">b) Prueba rápida de 3ª generación</div>
+                        <div class="quiz-option" data-value="2">c) ELISA de 4ª generación (detección de anticuerpos + antígeno p24)</div>
+                        <div class="quiz-option" data-value="3">d) Carga viral como tamizaje inicial</div>
+                        <div class="feedback-area"></div>
+                    </div>
+                    <!-- Pregunta 2 -->
+                    <div class="quiz-question" data-correct="1">
+                        <p>2️⃣ En un paciente con sospecha de infección aguda por VIH (síntomas recientes, conducta de riesgo) y ELISA 4ª generación reactivo pero Western Blot negativo, ¿cuál es la mejor conducta diagnóstica?</p>
+                        <div class="quiz-option" data-value="0">a) Repetir Western Blot en 4 semanas</div>
+                        <div class="quiz-option" data-value="1">b) Solicitar prueba de Carga Viral (NAT)</div>
+                        <div class="quiz-option" data-value="2">c) Considerar falso positivo y dar de alta</div>
+                        <div class="quiz-option" data-value="3">d) Realizar prueba rápida para confirmar</div>
+                        <div class="feedback-area"></div>
+                    </div>
+                    <!-- Pregunta 3 -->
+                    <div class="quiz-question" data-correct="0">
+                        <p>3️⃣ ¿Cuál de las siguientes afirmaciones sobre el Western Blot es correcta según el artículo y los estándares internacionales?</p>
+                        <div class="quiz-option" data-value="0">a) La OMS y CDC recomiendan abandonar su uso por baja sensibilidad en infección aguda.</div>
+                        <div class="quiz-option" data-value="1">b) Es la prueba confirmatoria de oro en cualquier etapa de la infección.</div>
+                        <div class="quiz-option" data-value="2">c) Es más sensible que la carga viral en fase aguda.</div>
+                        <div class="quiz-option" data-value="3">d) En México ya no está incluido en ninguna norma oficial.</div>
+                        <div class="feedback-area"></div>
+                    </div>
+                </div>
+                <button id="resetQuizBtn"><i class="fas fa-undo-alt"></i> Reiniciar cuestionario</button>
+            </div>
+
+            <!-- Marcas y resumen México -->
+            <div style="background:#e9f0f5; border-radius: 1.5rem; padding: 1.2rem 1.8rem; margin: 1.5rem 0;">
+                <h4><i class="fas fa-industry"></i> Marcas comerciales en México (documentos fuente)</h4>
+                <div><span class="brand"><i class="fas fa-certificate"></i> Genscreen Ultra HIV (Biorad)</span><span class="brand"><i class="fas fa-bolt"></i> ALERE HIV-Combo</span><span class="brand"><i class="fas fa-chart-line"></i> Abbott (CMIA 4ª Gen)</span><span class="brand"><i class="fas fa-microscope"></i> Roche (cobas NAT)</span></div>
+                <p class="tag" style="margin-top:12px;"><i class="fas fa-newspaper"></i> Fuente: Near misdiagnosis of acute HIV-infection + referencias de laboratorio nacional.</p>
+            </div>
+
+            <div style="background: linear-gradient(120deg, #1f4662, #103b52); color: white; border-radius: 1.5rem; padding: 1.3rem 1.8rem;">
+                <h3><i class="fas fa-stethoscope"></i> Resumen ejecutivo para México</h3>
+                <ul style="margin-top: 10px; list-style: none;">
+                    <li><i class="fas fa-check-circle" style="color:#ffb347;"></i> ✔ No usar Western Blot como única prueba confirmatoria en fase aguda.</li>
+                    <li><i class="fas fa-check-circle" style="color:#ffb347;"></i> ✔ Mejor prueba de laboratorio: ELISA/CMIA de 4ª Generación.</li>
+                    <li><i class="fas fa-check-circle" style="color:#ffb347;"></i> ✔ Ante ELISA reactivo + sospecha de infección reciente → Carga Viral (NAT).</li>
+                    <li><i class="fas fa-check-circle" style="color:#ffb347;"></i> ✔ Cuidado con pruebas rápidas: alta tasa de falsos negativos en primoinfección.</li>
+                </ul>
+            </div>
+
+            <!-- CRÉDITOS DEL EQUIPO -->
+            <div class="credits">
+                <h4><i class="fas fa-users"></i> Página desarrollada por:</h4>
+                <p><i class="fas fa-user-graduate"></i> <strong>David Casas Fragoso</strong> · <strong>María Cristina Alvarado López</strong> · <strong>Ana Paola Alcantar Castillo</strong> · <strong>Nahomi Isabel García Ramírez</strong></p>
+                <p><i class="fas fa-flask"></i> Laboratorio de Inmunología · Basado en evidencia científica y análisis del artículo "Near misdiagnosis of acute HIV-infection"</p>
+                <p><i class="fas fa-calendar-alt"></i> Material interactivo con fines educativos – actualización diagnóstica 2025</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Funcionalidad de botón de carga viral extra
+    const cargaBtn = document.getElementById('cargaInfoBtn');
+    const cargaDiv = document.getElementById('cargaExtra');
+    if(cargaBtn && cargaDiv){
+        cargaBtn.addEventListener('click', () => {
+            if(cargaDiv.style.display === 'none' || cargaDiv.style.display === ''){
+                cargaDiv.style.display = 'block';
+                cargaBtn.innerHTML = '<i class="fas fa-info-circle"></i> Ocultar caso clínico';
+            } else {
+                cargaDiv.style.display = 'none';
+                cargaBtn.innerHTML = '<i class="fas fa-info-circle"></i> Ver caso clínico';
+            }
+        });
+        cargaDiv.style.display = 'none';
+    }
+
+    // Botón norma vs evidencia
+    const normaBtn = document.getElementById('normaBtn');
+    const normaDiv = document.getElementById('normaText');
+    if(normaBtn && normaDiv){
+        normaBtn.addEventListener('click', () => {
+            if(normaDiv.style.display === 'none' || normaDiv.style.display === ''){
+                normaDiv.style.display = 'block';
+                normaBtn.innerHTML = '<i class="fas fa-balance-scale"></i> Ocultar contraste normativo';
+            } else {
+                normaDiv.style.display = 'none';
+                normaBtn.innerHTML = '<i class="fas fa-balance-scale"></i> NOM-010 vs Evidencia internacional';
+            }
+        });
+        normaDiv.style.display = 'none';
+    }
+
+    // ----- LÓGICA DE CUESTIONARIOS (funcionalidad completa) -----
+    const questions = document.querySelectorAll('.quiz-question');
+    
+    // Función para limpiar selecciones y feedbacks de una pregunta
+    function resetQuestion(questionDiv) {
+        const opts = questionDiv.querySelectorAll('.quiz-option');
+        opts.forEach(opt => opt.classList.remove('selected'));
+        const feedbackDiv = questionDiv.querySelector('.feedback-area');
+        if(feedbackDiv) feedbackDiv.innerHTML = '';
+    }
+    
+    // Configurar cada pregunta
+    questions.forEach(question => {
+        const correctValue = question.getAttribute('data-correct'); // "0", "1", etc.
+        const options = question.querySelectorAll('.quiz-option');
+        const feedbackArea = question.querySelector('.feedback-area');
+        
+        options.forEach(opt => {
+            opt.addEventListener('click', (e) => {
+                // Evitar que se seleccione múltiple si ya hay respuesta enviada, pero permitimos cambio
+                const selectedVal = opt.getAttribute('data-value');
+                // Remover clase selected de todas las opciones de esta pregunta
+                options.forEach(o => o.classList.remove('selected'));
+                opt.classList.add('selected');
+                
+                // Evaluar si es correcto
+                let isCorrect = (selectedVal === correctValue);
+                let feedbackMsg = '';
+                if(isCorrect){
+                    if(selectedVal === '2' && question.querySelector('p').innerText.includes('1️⃣')) feedbackMsg = '✅ ¡Correcto! ELISA de 4ª generación detecta antígeno p24 y Ac, ventana más corta.';
+                    else if(selectedVal === '1' && question.querySelector('p').innerText.includes('2️⃣')) feedbackMsg = '✅ ¡Correcto! La carga viral (NAT) confirma infección aguda cuando WB es negativo o indeterminado.';
+                    else if(selectedVal === '0' && question.querySelector('p').innerText.includes('3️⃣')) feedbackMsg = '✅ ¡Correcto! OMS y CDC recomiendan abandonar Western Blot por baja sensibilidad en fase aguda.';
+                    else feedbackMsg = '✅ Respuesta correcta.';
+                } else {
+                    if(selectedVal === '0' && question.querySelector('p').innerText.includes('1️⃣')) feedbackMsg = '❌ Incorrecto. Western Blot no es tamizaje y tiene baja sensibilidad en aguda. La mejor es ELISA 4ª Gen.';
+                    else if(selectedVal === '1' && question.querySelector('p').innerText.includes('1️⃣')) feedbackMsg = '❌ Incorrecto. Prueba rápida 3ª Gen tiene período ventana más largo. El ELISA 4ª Gen es superior.';
+                    else if(selectedVal === '3' && question.querySelector('p').innerText.includes('1️⃣')) feedbackMsg = '❌ Incorrecto. Carga viral no es tamizaje inicial, es confirmatoria.';
+                    else if(selectedVal === '0' && question.querySelector('p').innerText.includes('2️⃣')) feedbackMsg = '❌ Incorrecto. Repetir Western Blot retrasa diagnóstico; lo indicado es carga viral.';
+                    else if(selectedVal === '2' && question.querySelector('p').innerText.includes('2️⃣')) feedbackMsg = '❌ Incorrecto. No se debe dar de alta; se debe realizar prueba molecular.';
+                    else if(selectedVal === '3' && question.querySelector('p').innerText.includes('2️⃣')) feedbackMsg = '❌ Incorrecto. Prueba rápida puede ser negativa en fase aguda.';
+                    else if(selectedVal === '1' && question.querySelector('p').innerText.includes('3️⃣')) feedbackMsg = '❌ Incorrecto. Western Blot NO es gold estándar en aguda, es obsoleto según OMS.';
+                    else if(selectedVal === '2' && question.querySelector('p').innerText.includes('3️⃣')) feedbackMsg = '❌ Incorrecto. La carga viral es más sensible en fase aguda.';
+                    else if(selectedVal === '3' && question.querySelector('p').innerText.includes('3️⃣')) feedbackMsg = '❌ Incorrecto. En México aún está en la NOM-010 pero se busca actualizar.';
+                    else feedbackMsg = '❌ Incorrecto. Revisa la información del documento.';
+                }
+                // Mostrar feedback dentro del área
+                feedbackArea.innerHTML = `<div class="result-feedback ${isCorrect ? 'correct-feedback' : 'wrong-feedback'}">${feedbackMsg}</div>`;
+            });
+        });
+    });
+    
+    // Botón reiniciar: limpia todas las selecciones y feedbacks
+    const resetBtn = document.getElementById('resetQuizBtn');
+    if(resetBtn){
+        resetBtn.addEventListener('click', () => {
+            questions.forEach(question => {
+                const opts = question.querySelectorAll('.quiz-option');
+                opts.forEach(opt => opt.classList.remove('selected'));
+                const fb = question.querySelector('.feedback-area');
+                if(fb) fb.innerHTML = '';
+            });
+        });
+    }
+
+    // Opcional: tooltip friendly, y aseguramos que el primer elemento extra esté oculto correctamente
+    if(cargaDiv) cargaDiv.style.display = 'none';
+    if(normaDiv) normaDiv.style.display = 'none';
+</script>
+</body>
+</html>
